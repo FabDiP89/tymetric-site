@@ -68,9 +68,15 @@
   </url>
   <url>
     <loc>https://tymetric.com/blog.html</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tymetric.com/blog/turni-natale-festivi-ccnl-sanita.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://tymetric.com/blog/sciopero-sanita-5-dicembre-turni-manovra.html</loc>

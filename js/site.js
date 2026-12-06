@@ -119,6 +119,38 @@ function bindContactForm() {
     });
 }
 
+
+/* ===== Condivisione degli articoli =====
+   WhatsApp ed email sono link già pronti nella pagina; qui solo «Copia link»
+   e l'evento share per Analytics (parte solo con il consenso). */
+function bindShare() {
+    document.querySelectorAll('[data-share]').forEach(function (el) {
+        el.addEventListener('click', function () {
+            var method = el.getAttribute('data-share');
+            trackEvent('share', { method: method, content_type: 'articolo', item_id: window.location.pathname });
+            if (method !== 'copy') return;
+            var url = el.getAttribute('data-url') || window.location.href;
+            var done = function () {
+                el.classList.add('is-done');
+                var label = el.querySelector('span');
+                if (label && label.textContent) {
+                    var old = label.textContent;
+                    label.textContent = 'Link copiato';
+                    setTimeout(function () { label.textContent = old; el.classList.remove('is-done'); }, 2000);
+                } else {
+                    el.setAttribute('aria-label', 'Link copiato');
+                    setTimeout(function () { el.classList.remove('is-done'); el.setAttribute('aria-label', 'Copia il link'); }, 2000);
+                }
+            };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(url).then(done, function () { window.prompt('Copia il link:', url); });
+            } else {
+                window.prompt('Copia il link:', url);
+            }
+        });
+    });
+}
+
 /* ===== Avvio ===== */
 document.addEventListener('DOMContentLoaded', function () {
     // Il menu mobile si chiude quando si sceglie una voce
@@ -140,6 +172,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
     bindContactForm();
+    bindShare();
     initHomeV2();
 });
 

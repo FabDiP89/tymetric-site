@@ -3765,3 +3765,24 @@ details.ty-faq[open] .ty-chev {
   .ty-post-figure { margin-top: 28px; }
   .ty-post { padding: 48px 0 32px; }
 }
+
+/* Condivisione degli articoli e modulo nella sezione finale (dicembre 2026) */
+.ty-share-mini { display: flex; justify-content: center; align-items: center; gap: 8px; margin-top: 14px; font-size: 13px; color: #6b7280; }
+.ty-share-mini .ty-share-btn { padding: 7px; border-radius: 9px; }
+.ty-share { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 28px; margin: 2.75rem 0; padding: 26px 28px; background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 18px; }
+.prose .ty-share p { margin: 6px 0 0; max-width: 440px; font-size: 15px; line-height: 1.6; color: #4b5563; }
+.prose .ty-share p.ty-share-t { margin: 0; font-size: 20px; font-weight: 700; line-height: 1.3; color: #111827; }
+.ty-share-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+.ty-share-btn, .prose a.ty-share-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 16px; border-radius: 10px; border: 1px solid #d1d5db; background: #fff; color: #1f2937; font: inherit; font-size: 15px; font-weight: 600; text-decoration: none; cursor: pointer; transition: border-color .2s ease, color .2s ease; }
+.ty-share-btn:hover, .prose a.ty-share-btn:hover { border-color: #08979c; color: #006d75; }
+.ty-share-btn svg { width: 18px; height: 18px; flex-shrink: 0; }
+.ty-share-wa svg { color: #1fa855; }
+.ty-share-btn.is-done { border-color: #08979c; color: #006d75; }
+.ty-post-cta .ty-form-card { margin-top: 32px; }
+.ty-post-cta .ty-mail { color: #9fb3b5; }
+@media (max-width: 640px) {
+    .ty-share { padding: 22px 20px; }
+    .ty-share-btns { width: 100%; }
+    .ty-share-btns .ty-share-btn { flex: 1 1 0; padding: 10px 8px; }
+    .ty-post-cta .ty-form-card { padding: 22px 18px; }
+}
